@@ -14,12 +14,16 @@ layout: base
 </section>
 {%- if page.article %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","inLanguage":"zh-Hant-TW","mainEntityOfPage":"{{ page.url | absolute_url }}","author":{"@type":"Organization","name":"桂馬會日本將棋俱樂部","url":"https://keima.club/"},"publisher":{"@type":"Organization","name":"桂馬會日本將棋俱樂部"}}
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","inLanguage":"zh-Hant-TW","mainEntityOfPage":"{{ page.url | absolute_url }}",{% if page.image %}"image":{{ page.image | absolute_url | jsonify }},{% endif %}"author":{"@type":"Organization","name":"桂馬會日本將棋俱樂部","url":"https://keima.club/"},"publisher":{"@type":"Organization","name":"桂馬會日本將棋俱樂部"}}
 </script>
 {%- endif %}
 <article class="article">
   <div class="wrap">
     <div class="prose">
+      {%- if page.image %}
+      {%- assign cover_alt = page.image_alt | default: page.title -%}
+      {% include photo.html src=page.image alt=cover_alt caption=page.image_caption credit=page.image_credit credit_url=page.image_credit_url %}
+      {%- endif %}
       {{ content }}
     </div>
   </div>
