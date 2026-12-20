@@ -18,7 +18,7 @@
     label: { zh: 查看第七屆比賽章程, ja: 第7回 大会要項を見る }
   signup: { zh: 報名第七屆龍馬盃, ja: 第7回龍馬盃に申し込む }
   results:
-    - { year: "2026", ed: 7, upcoming: true }
+    - { year: "2026", ed: 7, winner: 吳樂平 }
     - { year: "2025", cancelled: true }
     - { year: "2024", ed: 6, winner: 王柏勛 }
     - { year: "2023", cancelled: true }
