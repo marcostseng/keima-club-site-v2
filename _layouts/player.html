@@ -47,22 +47,9 @@ layout: base
       {% include player-honors.html pid=pid hn=hn %}
       <h2>對局紀錄</h2>
       {%- if games.size > 0 %}
-      <table>
+      <table class="game-list">
         <thead><tr><th>日期</th><th>棋戰</th><th>來源</th><th>先後</th><th>對手</th><th>結果</th></tr></thead>
-        <tbody>
-        {%- for g in games %}
-        <tr>
-          <td>{{ g.date | date: "%Y-%m-%d" }}</td>
-          <td><a href="{{ g.url }}">{{ g.event }}{% if g.round %} {{ g.round }}{% endif %}</a></td>
-          <td>{% include db-source.html source=g.source %}</td>
-          {%- if g.sente_id == pid %}
-          <td>▲</td><td>{{ g.gote }}</td><td>{% if g.result == "sente" %}勝{% elsif g.result == "gote" %}敗{% else %}{{ g.result | default: "—" }}{% endif %}</td>
-          {%- else %}
-          <td>△</td><td>{{ g.sente }}</td><td>{% if g.result == "gote" %}勝{% elsif g.result == "sente" %}敗{% else %}{{ g.result | default: "—" }}{% endif %}</td>
-          {%- endif %}
-        </tr>
-        {%- endfor %}
-        </tbody>
+        <tbody>{% for g in games %}{% include db-game-row.html g=g pid=pid %}{% endfor %}</tbody>
       </table>
       {%- else %}
       <p class="db-empty">目前還沒有收錄的對局。</p>

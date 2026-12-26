@@ -531,3 +531,31 @@ legend{padding:0;margin:0 0 8px}
 .db-results .t{font-family:var(--serif);font-weight:700;color:var(--kon)}
 .db-empty{padding:20px;border:1px dashed rgba(90,59,42,.4);color:var(--ink-soft);margin:0}
 tr[hidden]{display:none}
+
+/* 對局列表（_includes/db-game-row.html）：桌機為表格，640px 以下改成一局一張卡片 */
+.game-list .g-sp{display:none}
+.game-list .g-name,.game-list .g-tag{white-space:nowrap}
+.db-2col > .prose{min-width:0}
+@media (max-width:640px){
+  .game-list thead,.game-list .g-pc{display:none}
+  .game-list,.game-list tbody{display:block;width:100%}
+  .game-list tbody{border-top:2px solid var(--kin)}
+  .game-list tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 0;border-bottom:1px solid rgba(90,59,42,.22)}
+  .game-list tr[hidden]{display:none}
+  .prose .game-list td{border:0;padding:0;min-width:0}
+  .prose .game-list td.g-pc{display:none}
+  .prose .game-list td.g-sp{display:block}
+  .game-list span.g-sp{display:inline}
+  /* 第 1 行：日期＋來源；第 2 行：棋戰；第 3 行：對局者；第 4 行：戰法 */
+  .game-list .g-date{order:1;font-size:15px}
+  .game-list .g-src{order:2}
+  .game-list .g-event{order:3;flex:0 0 100%;font-size:17px;line-height:1.6}
+  .game-list .g-name{order:4;white-space:normal}
+  .game-list .g-res{order:5;font-size:14px;color:var(--ink-soft)}
+  .prose .game-list td.g-st{order:6;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px}
+  .prose .game-list td.g-st:empty{display:none}
+  .game-list .g-won{font-weight:700;color:var(--kon)}
+  .game-list .g-vs{margin-right:10px;font-size:14px;font-weight:400;color:var(--ink-soft)}
+  .game-list span.g-win{display:inline-block;margin-left:6px;padding:0 6px;font-size:13px;line-height:1.6;background:var(--enji);color:var(--washi)}
+  .game-list .g-tag{font-size:13px;font-weight:500;line-height:1.6;padding:3px 10px;border:1px solid rgba(90,59,42,.4);color:var(--koge);text-decoration:none}
+}

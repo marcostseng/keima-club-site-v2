@@ -34,7 +34,7 @@ permalink: /db/
     <div class="db-block">
       <div class="sec-head"><h2>最新棋譜</h2><span class="jp">棋譜</span><a class="more" href="/games/">棋譜庫 →</a></div>
       {%- if games.size > 0 %}
-      <div class="prose"><table>
+      <div class="prose"><table class="game-list">
         <thead><tr><th>日期</th><th>棋戰</th><th>來源</th><th>▲先手</th><th>△後手</th><th>戰型</th><th>結果</th></tr></thead>
         <tbody>{% for g in games limit: 8 %}{% include db-game-row.html g=g %}{% endfor %}</tbody>
       </table></div>

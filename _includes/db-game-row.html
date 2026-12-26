@@ -1,10 +1,20 @@
+{%- comment -%}
+對局列表的一列：棋譜庫、將棋資料庫首頁、棋手頁共用。寬度 640px 以下由 site.css 的 .game-list 改成卡片。
+參數：g＝對局；pid＝棋手檔名（只有棋手頁填，桌機版改列「先後、對手」）
+g-pc＝只在桌機表格顯示；g-sp＝只在手機卡片顯示
+{%- endcomment -%}
 {%- assign g = include.g -%}
+{%- assign pid = include.pid -%}
 <tr data-source="{% if g.source == 'submitted' %}submitted{% else %}keima{% endif %}">
-  <td>{{ g.date | date: "%Y-%m-%d" }}</td>
-  <td><a href="{{ g.url }}">{{ g.event }}{% if g.round %} {{ g.round }}{% endif %}</a></td>
-  <td>{% include db-source.html source=g.source %}</td>
-  <td>{{ g.sente }}</td>
-  <td>{{ g.gote }}</td>
-  <td>{% for s in g.strategies %}{% assign u = "/strategies/" | append: s | append: "/" %}{% assign d = site.strategies | where: "url", u | first %}{% if d %}<a href="{{ d.url }}">{{ d.title }}</a>{% else %}{{ s }}{% endif %}{% unless forloop.last %}・{% endunless %}{% endfor %}</td>
-  <td>{% include db-result.html g=g %}</td>
+  <td class="g-date">{{ g.date | date: "%Y-%m-%d" }}</td>
+  <td class="g-event"><a href="{{ g.url }}">{{ g.event }}{% if g.round %} {{ g.round }}{% endif %}</a></td>
+  <td class="g-src">{% include db-source.html source=g.source %}</td>
+  {%- if pid %}
+  <td class="g-pc">{% if g.sente_id == pid %}▲{% else %}△{% endif %}</td>
+  <td class="g-pc g-name">{% if g.sente_id == pid %}{{ g.gote }}{% else %}{{ g.sente }}{% endif %}</td>
+  {%- endif %}
+  <td class="g-name{% if pid %} g-sp{% endif %}{% if g.result == 'sente' %} g-won{% endif %}"><span class="g-sp">▲</span>{{ g.sente }}{% if g.result == "sente" %}<span class="g-sp g-win">勝</span>{% endif %}</td>
+  <td class="g-name{% if pid %} g-sp{% endif %}{% if g.result == 'gote' %} g-won{% endif %}"><span class="g-sp g-vs">vs</span><span class="g-sp">△</span>{{ g.gote }}{% if g.result == "gote" %}<span class="g-sp g-win">勝</span>{% endif %}</td>
+  <td class="g-st{% if pid %} g-sp{% endif %}">{% for s in g.strategies %}{% assign u = "/strategies/" | append: s | append: "/" %}{% assign d = site.strategies | where: "url", u | first %}{% if d %}<a class="g-tag" href="{{ d.url }}">{{ d.title }}</a>{% else %}<span class="g-tag">{{ s }}</span>{% endif %}{% unless forloop.last %}<span class="g-pc">・</span>{% endunless %}{% endfor %}</td>
+  <td class="g-res{% if g.result == 'sente' or g.result == 'gote' or g.result == nil %} g-pc{% endif %}">{% if pid and g.result == "sente" %}{% if g.sente_id == pid %}勝{% else %}敗{% endif %}{% elsif pid and g.result == "gote" %}{% if g.sente_id == pid %}敗{% else %}勝{% endif %}{% else %}{% include db-result.html g=g %}{% endif %}</td>
 </tr>
